@@ -51,6 +51,17 @@ python Results_Workbook.py --experiment improved
 
 The improved workbook adds an Original vs improved sheet (also `results/improved/original_vs_improved.csv`) that scores both experiments on the same walk-forward test days.
 
+### Without earnings days
+
+Most of the largest next-day moves are reactions to earnings reports. `add_earnings_flag` in `Data_Frame_10y.py` marks the rows where the ticker reports between the close of day t and the next close (the same `earnings next session` flag `Data_Frame_v2.py` builds). To rescore the saved predictions without those test rows:
+
+```
+python Model_Comparison.py --rescore --without-earnings
+python Results_Workbook.py --without-earnings
+```
+
+This writes `results/without_earnings/` and `data/predictions_without_earnings/` and leaves the original results alone. The models are not retrained.
+
 This model was developed by Suman 
 
 The latest version is here:

@@ -18,14 +18,22 @@ def chronological_split(df, train_pct=0.8):
     return df[df['date'] < cutoff], df[df['date'] >= cutoff]
 
 
-def holdout(df, make_model, features, split=chronological_split, train_pct=0.8, target='future return'):
+def drop_jumps(train, k=5, target='future return', volatility='volatility 20'):
+    # training rows whose next-day move is more than k times the stock's own recent volatility
+    return train[train[target].abs() <= k * train[volatility]]
+
+
+def holdout(df, make_model, features, split=chronological_split, train_pct=0.8, target='future return', clean=None):
     train, test = split(df, train_pct)
+    if clean is not None:
+        train = clean(train)
     model = make_model()
     model.fit(train[features], train[target])
     return test.assign(prediction=np.ravel(model.predict(test[features])))
 
 
-def walk_forward(df, make_model, features, train_pct=0.8, refit_every=1, window=None, target='future return'):
+def walk_forward(df, make_model, features, train_pct=0.8, refit_every=1, window=None, target='future return',
+                 clean=None):
     all_dates = np.sort(df['date'].unique())
     days = test_dates(df, train_pct)
     parts = []
@@ -35,6 +43,8 @@ def walk_forward(df, make_model, features, train_pct=0.8, refit_every=1, window=
         if window is not None:
             first = all_dates[max(0, np.searchsorted(all_dates, block[0]) - window)]
             train = train[train['date'] >= first]
+        if clean is not None:
+            train = clean(train)
         test = df[df['date'].isin(block)]
         model = make_model()
         model.fit(train[features], train[target])

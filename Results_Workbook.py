@@ -421,8 +421,11 @@ def paper_table(summary, df, predictions, target):
         else:
             refit = 'Every day' if every == 1 else f'Every {every:.0f} days'
             trained_on = f"First {train_days}, growing to {train_days + (rec['test days'] - 1) // every * every:.0f}"
-        edges = daily_edges(pd.read_parquet(prediction_path(predictions, model, method)), target)
+        saved = pd.read_parquet(prediction_path(predictions, model, method))
+        edges = daily_edges(saved, target)
         returns = rec['units'] == 'return'
+        # a forecast of exactly 0% has no direction
+        directional = returns and (saved['prediction'] != 0).any()
         naive = max(rec['share up'], 1 - rec['share up'])
         rows.append({
             'Model': model,
@@ -439,10 +442,10 @@ def paper_table(summary, df, predictions, target):
             'Ticker input': rec['ticker input'],
             'Inputs per prediction': rec['inputs'],
             'Hyperparameters': rec['settings'],
-            'Directional accuracy (%)': 100 * rec['directional accuracy'],
+            'Directional accuracy (%)': 100 * rec['directional accuracy'] if directional else np.nan,
             'Naive accuracy (%)': 100 * naive,
-            'Accuracy edge (pp)': 100 * (rec['directional accuracy'] - naive),
-            'Accuracy edge t-stat': t_stat(edges['accuracy edge']) if returns else np.nan,
+            'Accuracy edge (pp)': 100 * (rec['directional accuracy'] - naive) if directional else np.nan,
+            'Accuracy edge t-stat': t_stat(edges['accuracy edge']) if directional else np.nan,
             'Cross-sectional accuracy (%)': 100 * rec['cross-sectional accuracy'],
             'Cross-sectional accuracy t-stat': t_stat(edges['cs edge']),
             'MSE': rec['MSE'],
@@ -454,7 +457,10 @@ def paper_table(summary, df, predictions, target):
             'Long-short Sharpe, annualized': rec['long-short mean'] / rec['long-short std'] * np.sqrt(252),
             'Run time (s)': rec['seconds'],
         })
-    return pd.DataFrame(rows)
+    table = pd.DataFrame(rows)
+    # the ensemble has no fit count, which would otherwise turn the column into floats
+    table['Model fits'] = table['Model fits'].astype('Int64')
+    return table
 
 
 def original_vs_improved(summary, daily, original_daily):
@@ -508,7 +514,7 @@ def write_notes(ws, row, notes):
         ws.cell(row=row, column=2, value=text).font = NOTE
 
 
-def write_paper_table(ws, table, df, experiment_name, csv_name):
+def write_paper_table(ws, table, df, experiment_name, csv_name, without_earnings=False):
     ws['A1'], ws['A1'].font = 'Model specifications and test results', TITLE
     ws['A2'] = (f'Plain values, not formulas, for copying into a paper; the same table is in {csv_name}. '
                 'Grey rows (random split) train on days after the days they test on and are only a leakage baseline.')
@@ -520,6 +526,13 @@ def write_paper_table(ws, table, df, experiment_name, csv_name):
                    f"{pd.Timestamp(df['date'].max()).date()} ({df['date'].nunique()} trading days). "
                    f"{len(features)} features, all known at the close of day t. See the Setup sheet."),
         *PAPER_NOTES[experiment_name],
+        *([('Earnings days', 'Test rows where the ticker reported earnings between the close of day t and the next '
+                             'close are left out of every metric. The models were trained with those rows.')]
+          if without_earnings else []),
+        ('Training days', 'For walk-forward rows, the training window at the last refit. Models that refit every 21 '
+                          'or 63 days refit for the last time before the final test day, so their last window is a '
+                          'few days shorter than a daily refit\'s.'),
+        ('Directional accuracy', 'n/a for the zero forecast: a prediction of exactly 0% has no direction.'),
         ('Naive accuracy', "Always guessing the test rows' more common direction."),
         ('Accuracy edge t-stat', "Each test day's directional accuracy minus the naive rule's, t-tested across days."),
         ('Cross-sectional accuracy', "Each day, the share of tickers on the correct side of the day's median (predicted "
@@ -575,9 +588,14 @@ def main():
     parser.add_argument('--results', help="defaults to the experiment's results folder")
     parser.add_argument('--data', help="defaults to the experiment's data file")
     parser.add_argument('--predictions', help="defaults to the experiment's predictions folder")
+    parser.add_argument('--without-earnings', action='store_true',
+                        help='use the rescore without earnings-reaction test rows (Model_Comparison --rescore '
+                             '--without-earnings)')
     args = parser.parse_args()
     experiment = EXPERIMENTS[args.experiment]
-    results = args.results or experiment['out']
+    suffix = ('/without_earnings', '_without_earnings') if args.without_earnings else ('', '')
+    results = args.results or experiment['out'] + suffix[0]
+    predictions = args.predictions or experiment['predictions'] + suffix[1]
 
     summary = pd.read_csv(f'{results}/summary.csv')
     daily = pd.read_csv(f'{results}/daily.csv', parse_dates=['date'])
@@ -598,8 +616,9 @@ def main():
     write_monthly(wb.create_sheet('Monthly'), order, months, len(daily) + 1)
     write_daily(wb.create_sheet('Daily'), daily)
     write_setup(wb.create_sheet('Setup'), summary, df, args.experiment)
-    table = paper_table(summary, df, args.predictions or experiment['predictions'], experiment['score_target'])
-    write_paper_table(wb.create_sheet('Paper table', 1), table, df, args.experiment, 'paper_table.csv')
+    table = paper_table(summary, df, predictions, experiment['score_target'])
+    write_paper_table(wb.create_sheet('Paper table', 1), table, df, args.experiment, 'paper_table.csv',
+                      args.without_earnings)
     save_csv(table, PAPER_FORMATS, f'{results}/paper_table.csv')
 
     original_daily = os.path.join(EXPERIMENTS['original']['out'], 'daily.csv')

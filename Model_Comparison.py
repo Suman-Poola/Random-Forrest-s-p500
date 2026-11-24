@@ -17,7 +17,7 @@ from xgboost import XGBRegressor
 
 import Data_Frame_v2
 import Improved_Models as improved
-from Data_Frame_10y import FEATURES, build_dataset, wikipedia_tickers
+from Data_Frame_10y import FEATURES, add_earnings_flag, build_dataset, wikipedia_tickers
 from Validation import chronological_split, daily_scores, holdout, random_split, refit_count, score, walk_forward
 
 METHODS = ['Random', 'Chronological', 'Walk-forward']
@@ -279,19 +279,26 @@ def daily_rows(name, method, spec, results, experiment):
     return daily
 
 
-def rescore(specs, experiment, out, predictions):
+def rescore(specs, experiment, out, predictions, drop=None):
     summary_path = os.path.join(out, 'summary.csv')
+    if drop is not None:
+        out, saved = os.path.join(out, 'without_earnings'), predictions + '_without_earnings'
+        os.makedirs(out, exist_ok=True)
+        os.makedirs(saved, exist_ok=True)
     rows, daily = [], []
     for rec in pd.read_csv(summary_path).to_dict('records'):
         name, method = rec['model'], rec['validation']
         results = pd.read_parquet(prediction_path(predictions, name, method))
+        if drop is not None:
+            results = results[~pd.MultiIndex.from_frame(results[['date', 'ticker']]).isin(drop)]
+            results.to_parquet(prediction_path(saved, name, method))
         rows.append(summary_row(name, method, specs[name], results, experiment, rec['train pct'],
                                 rec['refit every (days)'], rec['refits'], rec['seconds']))
         if method != 'Random':
             daily.append(daily_rows(name, method, specs[name], results, experiment))
-    pd.DataFrame(rows).to_csv(summary_path, index=False)
+    pd.DataFrame(rows).to_csv(os.path.join(out, 'summary.csv'), index=False)
     pd.concat(daily).to_csv(os.path.join(out, 'daily.csv'), index=False)
-    print('rescored', len(rows), 'rows in', summary_path)
+    print('rescored', len(rows), 'rows into', out)
 
 
 def main():
@@ -304,6 +311,8 @@ def main():
     parser.add_argument('--models', nargs='*')
     parser.add_argument('--methods', nargs='*', default=METHODS)
     parser.add_argument('--rescore', action='store_true', help='recompute every metric from the saved predictions')
+    parser.add_argument('--without-earnings', action='store_true',
+                        help='with --rescore: leave out earnings-reaction test rows and write to OUT/without_earnings')
     args = parser.parse_args()
 
     experiment = EXPERIMENTS[args.experiment]
@@ -314,7 +323,11 @@ def main():
     df = load_data(args.data or experiment['data'], experiment['build'])
     specs = experiment['specs'](df)
     if args.rescore:
-        rescore(specs, experiment, out, predictions)
+        drop = None
+        if args.without_earnings:
+            flagged = add_earnings_flag(df)
+            drop = pd.MultiIndex.from_frame(flagged.loc[flagged['earnings next session'] == 1, ['date', 'ticker']])
+        rescore(specs, experiment, out, predictions, drop)
         return
 
     summary_path = os.path.join(out, 'summary.csv')
@@ -322,7 +335,7 @@ def main():
     if os.path.exists(summary_path):
         done = set(pd.read_csv(summary_path)[['model', 'validation']].itertuples(index=False, name=None))
 
-    features, target = experiment['features'], experiment['fit_target']
+    features, target, clean = experiment['features'], experiment['fit_target'], experiment.get('clean')
     for name in args.models or specs:
         spec = specs[name]
         for method in args.methods:
@@ -333,15 +346,16 @@ def main():
                 results = ensemble(spec.members, method, predictions, experiment['score_target'])
                 every, refits = None, None
             elif method == 'Random':
-                results = holdout(df, spec.make, features, split=random_split, train_pct=args.train_pct, target=target)
+                results = holdout(df, spec.make, features, split=random_split, train_pct=args.train_pct, target=target,
+                                  clean=clean)
                 every, refits = None, 1
             elif method == 'Chronological':
                 results = holdout(df, spec.make, features, split=chronological_split, train_pct=args.train_pct,
-                                  target=target)
+                                  target=target, clean=clean)
                 every, refits = None, 1
             else:
                 results = walk_forward(df, spec.make, features, train_pct=args.train_pct, refit_every=spec.refit,
-                                       target=target)
+                                       target=target, clean=clean)
                 every, refits = spec.refit, refit_count(df, args.train_pct, spec.refit)
             seconds = time.time() - start
 

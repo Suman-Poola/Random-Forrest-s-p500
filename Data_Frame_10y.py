@@ -1,4 +1,5 @@
 import io
+import numpy as np
 import pandas as pd
 import os
 from dotenv import load_dotenv
@@ -49,6 +50,15 @@ def wikipedia_tickers():
     html = requests.get(url, headers={'User-Agent': 'QF_Indigo research script'}, timeout=30).text
     table = pd.read_html(io.StringIO(html), attrs={'id': 'constituents'})[0]
     return table['Symbol'].str.replace('.', '-', regex=False).tolist()
+
+def add_earnings_flag(df, path='data/earnings.parquet'):
+    from Data_Frame_v2 import earnings_features
+
+    dates = np.sort(df['date'].unique())
+    # the last day's next session is not in df
+    calendar = np.append(dates, np.datetime64(pd.Timestamp(dates[-1]) + pd.offsets.BDay(1)))
+    flag = earnings_features(df, pd.read_parquet(path), calendar)['earnings next session']
+    return df.assign(**{'earnings next session': flag})
 
 def build_dataset(months=3, train_pct=0.8, tickers=None):
     if tickers is None:
