@@ -12,5 +12,9 @@ venv/
 ticker_list/
 data/
 
+# paper notes
+*_Notes.md
+*_notes.md
+
 # OS/editor
 .DS_Store
