@@ -62,6 +62,22 @@ python Results_Workbook.py --without-earnings
 
 This writes `results/without_earnings/` and `data/predictions_without_earnings/` and leaves the original results alone. The models are not retrained.
 
+### Quantum vs classical comparison
+
+`Quantum_Comparison.py` trains the QCNN (`Quantum_Models.py`, the circuit from `Quantum_CNN_local.ipynb`) and classical models on exactly the same training rows, features and chronological 80/20 split, and writes `results/quantum/`:
+
+- Data rules for every model: earnings-reaction rows are removed from training, and so are jumps, training rows whose next-day return is more than 5× the stock's 20-day volatility (`drop_jumps` in `Validation.py`, `--jump-k` to change it). Test rows are never removed by size; each model is scored twice, without earnings days (`*_without_earnings.csv`) and on all days (`*_all_days.csv`).
+- Models: zero forecast, historical mean, linear regression, decision tree, a 129-weight classical CNN shaped like the QCNN trained with the same COBYLA budget and with Adam, and the 135-weight QCNN.
+- `paper_table_*.csv` has the same columns as the other paper tables plus the data period, training rows, removed rows, a capped R² (test returns capped at the training rows' 0.5th-99.5th percentiles) and the spread of the predictions; `comparison_*.csv` is a short version.
+- `curves/` has every loss evaluation and the test loss of the best weights at 20 checkpoints; `plots/` has the loss curves and predicted-vs-actual plots. Run times exclude the laptop sleeping, and the script keeps Windows awake while it runs.
+- Finished runs are skipped, so the script can be restarted. `--tables` only rebuilds the tables and `--replot` only redraws the loss plots.
+- The test loss in the loss plots is measured on 5,000 test rows without earnings days, so its last point differs slightly from the R² in the tables, which uses every test row.
+
+```
+python Quantum_Comparison.py                      # last 36 and 3 months x 1,000 and 300 training rows
+python Quantum_Comparison.py --seeds 7 --months 36 --rows 1000
+```
+
 This model was developed by Suman 
 
 The latest version is here:

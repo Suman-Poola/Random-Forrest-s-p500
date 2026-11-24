@@ -1,0 +1,196 @@
+36m_1000rows_seed12345: training pool 294,084 rows (4719 earnings and 697 jump rows removed), test 75,605 rows
+36m_1000rows_seed12345  QCNN
+  evaluation 20  loss 0.02171  best 0.02171
+  evaluation 40  loss 0.02115  best 0.02084
+  evaluation 60  loss 0.02002  best 0.01989
+  evaluation 80  loss 0.01961  best 0.01946
+  evaluation 100  loss 0.01949  best 0.01946
+  evaluation 120  loss 0.01986  best 0.01943
+  evaluation 140  loss 0.01946  best 0.01941
+  evaluation 160  loss 0.01931  best 0.01931
+  evaluation 180  loss 0.01931  best 0.01929
+  evaluation 200  loss 0.01918  best 0.01918
+  evaluation 220  loss 0.01918  best 0.01917
+  evaluation 240  loss 0.01922  best 0.01914
+  evaluation 260  loss 0.01916  best 0.01914
+=== restarted Mon 11/23/2026 23:04:00.16 
+36m_1000rows_seed12345: training pool 294,084 rows (4719 earnings and 697 jump rows removed), test 75,605 rows
+36m_1000rows_seed12345  QCNN
+  evaluation 20  loss 0.02171  best 0.02171
+  evaluation 40  loss 0.02115  best 0.02084
+  evaluation 60  loss 0.02002  best 0.01989
+  evaluation 80  loss 0.01961  best 0.01946
+  evaluation 100  loss 0.01949  best 0.01946
+  evaluation 120  loss 0.01986  best 0.01943
+  evaluation 140  loss 0.01946  best 0.01941
+  evaluation 160  loss 0.01931  best 0.01931
+  evaluation 180  loss 0.01931  best 0.01929
+  evaluation 200  loss 0.01918  best 0.01918
+  evaluation 220  loss 0.01918  best 0.01917
+  evaluation 240  loss 0.01922  best 0.01914
+  evaluation 260  loss 0.01916  best 0.01914
+  evaluation 280  loss 0.01915  best 0.01914
+  evaluation 300  loss 0.01912  best 0.01912
+  evaluation 320  loss 0.01912  best 0.01910
+  evaluation 340  loss 0.01911  best 0.01910
+  evaluation 360  loss 0.01913  best 0.01910
+  evaluation 380  loss 0.01907  best 0.01906
+  evaluation 400  loss 0.01908  best 0.01901
+  R² vs zero -0.0053  IC +0.0010  cross-sectional acc 0.5013  prediction std 0.197  23.1 min
+36m_1000rows_seed12345  Zero forecast
+  R² vs zero +0.0000  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+36m_1000rows_seed12345  Historical mean
+  R² vs zero +0.0017  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+36m_1000rows_seed12345  Linear Regression
+  R² vs zero +0.0010  IC +0.0033  cross-sectional acc 0.5005  prediction std 0.064  0.0 min
+36m_1000rows_seed12345  Decision Tree
+  R² vs zero -0.1118  IC -0.0098  cross-sectional acc 0.5006  prediction std 0.790  0.0 min
+36m_1000rows_seed12345  Classical CNN (Adam)
+  R² vs zero +0.0024  IC +0.0218  cross-sectional acc 0.5087  prediction std 0.072  0.0 min
+36m_1000rows_seed12345  Classical CNN (COBYLA)
+  R² vs zero -0.0031  IC -0.0042  cross-sectional acc 0.4981  prediction std 0.157  0.0 min
+3m_1000rows_seed12345: training pool 25,793 rows (256 earnings and 30 jump rows removed), test 6,526 rows
+3m_1000rows_seed12345  QCNN
+  evaluation 20  loss 0.02566  best 0.02566
+  evaluation 40  loss 0.02439  best 0.02439
+  evaluation 60  loss 0.02352  best 0.02352
+  evaluation 80  loss 0.02295  best 0.02278
+  evaluation 100  loss 0.02276  best 0.02276
+  evaluation 120  loss 0.02314  best 0.02266
+  evaluation 140  loss 0.02279  best 0.02256
+  evaluation 160  loss 0.02242  best 0.02242
+  evaluation 180  loss 0.02239  best 0.02233
+  evaluation 200  loss 0.02255  best 0.02224
+  evaluation 220  loss 0.02368  best 0.02216
+  evaluation 240  loss 0.02241  best 0.02213
+  evaluation 260  loss 0.02217  best 0.02210
+  evaluation 280  loss 0.02247  best 0.02208
+  evaluation 300  loss 0.02365  best 0.02206
+  evaluation 320  loss 0.02328  best 0.02206
+  evaluation 340  loss 0.02338  best 0.02198
+  evaluation 360  loss 0.02459  best 0.02198
+  evaluation 380  loss 0.02440  best 0.02191
+  evaluation 400  loss 0.02205  best 0.02183
+  R² vs zero -0.0194  IC -0.0171  cross-sectional acc 0.5023  prediction std 0.258  20.9 min
+3m_1000rows_seed12345  Zero forecast
+  R² vs zero +0.0000  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+3m_1000rows_seed12345  Historical mean
+  R² vs zero +0.0008  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+3m_1000rows_seed12345  Linear Regression
+  R² vs zero -0.0076  IC -0.0423  cross-sectional acc 0.4865  prediction std 0.121  0.0 min
+3m_1000rows_seed12345  Decision Tree
+  R² vs zero -0.0572  IC +0.0007  cross-sectional acc 0.5004  prediction std 0.580  0.0 min
+3m_1000rows_seed12345  Classical CNN (Adam)
+  R² vs zero -0.0198  IC -0.0179  cross-sectional acc 0.4906  prediction std 0.213  0.1 min
+3m_1000rows_seed12345  Classical CNN (COBYLA)
+  R² vs zero -0.0574  IC -0.0223  cross-sectional acc 0.4946  prediction std 0.373  0.0 min
+36m_300rows_seed12345: training pool 294,084 rows (4719 earnings and 697 jump rows removed), test 75,605 rows
+36m_300rows_seed12345  QCNN
+  evaluation 20  loss 0.02594  best 0.02594
+  evaluation 40  loss 0.02404  best 0.02404
+  evaluation 60  loss 0.02382  best 0.02347
+  evaluation 80  loss 0.02369  best 0.02334
+  evaluation 100  loss 0.02207  best 0.02197
+  evaluation 120  loss 0.02341  best 0.02190
+  evaluation 140  loss 0.02190  best 0.02187
+  evaluation 160  loss 0.02191  best 0.02182
+  evaluation 180  loss 0.02194  best 0.02180
+  evaluation 200  loss 0.02165  best 0.02165
+  evaluation 220  loss 0.02147  best 0.02147
+  evaluation 240  loss 0.02142  best 0.02139
+  evaluation 260  loss 0.02146  best 0.02133
+  evaluation 280  loss 0.02174  best 0.02133
+  evaluation 300  loss 0.02143  best 0.02133
+  evaluation 320  loss 0.02137  best 0.02131
+  evaluation 340  loss 0.02130  best 0.02129
+  evaluation 360  loss 0.02134  best 0.02121
+  evaluation 380  loss 0.02111  best 0.02111
+  evaluation 400  loss 0.02136  best 0.02111
+  R² vs zero -0.0357  IC +0.0120  cross-sectional acc 0.5050  prediction std 0.505  6.7 min
+36m_300rows_seed12345  Zero forecast
+  R² vs zero +0.0000  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+36m_300rows_seed12345  Historical mean
+  R² vs zero +0.0008  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+36m_300rows_seed12345  Linear Regression
+  R² vs zero -0.0029  IC -0.0028  cross-sectional acc 0.4994  prediction std 0.165  0.0 min
+36m_300rows_seed12345  Decision Tree
+  R² vs zero -0.7722  IC +0.0170  cross-sectional acc 0.5055  prediction std 2.119  0.0 min
+36m_300rows_seed12345  Classical CNN (Adam)
+  R² vs zero +0.0032  IC +0.0233  cross-sectional acc 0.5071  prediction std 0.084  0.0 min
+36m_300rows_seed12345  Classical CNN (COBYLA)
+  R² vs zero +0.0005  IC +0.0109  cross-sectional acc 0.5038  prediction std 0.009  0.0 min
+3m_300rows_seed12345: training pool 25,793 rows (256 earnings and 30 jump rows removed), test 6,526 rows
+3m_300rows_seed12345  QCNN
+  evaluation 20  loss 0.03510  best 0.03510
+  evaluation 40  loss 0.03436  best 0.03401
+  evaluation 60  loss 0.03398  best 0.03357
+  evaluation 80  loss 0.03208  best 0.03208
+  evaluation 100  loss 0.03405  best 0.03198
+  evaluation 120  loss 0.03282  best 0.03198
+  evaluation 140  loss 0.03190  best 0.03190
+  evaluation 160  loss 0.03366  best 0.03186
+  evaluation 180  loss 0.03209  best 0.03172
+  evaluation 200  loss 0.03748  best 0.03172
+  evaluation 220  loss 0.03190  best 0.03157
+  evaluation 240  loss 0.03153  best 0.03153
+  evaluation 260  loss 0.03159  best 0.03152
+  evaluation 280  loss 0.03129  best 0.03128
+  evaluation 300  loss 0.03117  best 0.03117
+  evaluation 320  loss 0.03166  best 0.03117
+  evaluation 340  loss 0.03098  best 0.03084
+  evaluation 360  loss 0.03053  best 0.03052
+  evaluation 380  loss 0.03028  best 0.03027
+  evaluation 400  loss 0.03037  best 0.03016
+  R² vs zero -0.0037  IC +0.0092  cross-sectional acc 0.4984  prediction std 0.445  6.7 min
+3m_300rows_seed12345  Zero forecast
+  R² vs zero +0.0000  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+3m_300rows_seed12345  Historical mean
+  R² vs zero +0.0057  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+3m_300rows_seed12345  Linear Regression
+  R² vs zero -0.0035  IC -0.0206  cross-sectional acc 0.4958  prediction std 0.177  0.0 min
+3m_300rows_seed12345  Decision Tree
+  R² vs zero -0.3196  IC -0.0480  cross-sectional acc 0.4833  prediction std 1.359  0.0 min
+3m_300rows_seed12345  Classical CNN (Adam)
+  R² vs zero -0.0073  IC +0.0234  cross-sectional acc 0.5044  prediction std 0.188  0.0 min
+3m_300rows_seed12345  Classical CNN (COBYLA)
+  R² vs zero -0.0008  IC +0.0305  cross-sectional acc 0.5142  prediction std 0.176  0.0 min
+wrote the tables in results/quantum
+=== main run exit code 0 at  1:33:09.15 
+36m_1000rows_seed72: training pool 294,084 rows (4719 earnings and 697 jump rows removed), test 75,605 rows
+36m_1000rows_seed72  QCNN
+  evaluation 20  loss 0.01669  best 0.01667
+  evaluation 40  loss 0.01660  best 0.01654
+  evaluation 60  loss 0.01682  best 0.01646
+  evaluation 80  loss 0.01759  best 0.01646
+  evaluation 100  loss 0.01654  best 0.01646
+  evaluation 120  loss 0.01664  best 0.01646
+  evaluation 140  loss 0.01655  best 0.01646
+  evaluation 160  loss 0.01651  best 0.01646
+  evaluation 180  loss 0.01644  best 0.01644
+  evaluation 200  loss 0.01642  best 0.01635
+  evaluation 220  loss 0.01638  best 0.01633
+  evaluation 240  loss 0.01629  best 0.01629
+  evaluation 260  loss 0.01633  best 0.01628
+  evaluation 280  loss 0.01628  best 0.01628
+  evaluation 300  loss 0.01627  best 0.01623
+  evaluation 320  loss 0.01623  best 0.01623
+  evaluation 340  loss 0.01634  best 0.01622
+  evaluation 360  loss 0.01634  best 0.01620
+  evaluation 380  loss 0.01625  best 0.01619
+  evaluation 400  loss 0.01613  best 0.01611
+  R² vs zero -0.0114  IC +0.0028  cross-sectional acc 0.5029  prediction std 0.289  20.3 min
+36m_1000rows_seed72  Zero forecast
+  R² vs zero +0.0000  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+36m_1000rows_seed72  Historical mean
+  R² vs zero +0.0007  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+36m_1000rows_seed72  Linear Regression
+  R² vs zero +0.0001  IC -0.0034  cross-sectional acc 0.4995  prediction std 0.053  0.0 min
+36m_1000rows_seed72  Decision Tree
+  R² vs zero -0.1181  IC -0.0063  cross-sectional acc 0.5011  prediction std 0.861  0.0 min
+36m_1000rows_seed72  Classical CNN (Adam)
+  R² vs zero +0.0003  IC -0.0050  cross-sectional acc 0.4988  prediction std 0.050  0.0 min
+36m_1000rows_seed72  Classical CNN (COBYLA)
+  R² vs zero -0.0050  IC +0.0041  cross-sectional acc 0.5012  prediction std 0.212  0.0 min
+wrote the tables in results/quantum
+=== extra seed exit code 0 at  2:01:53.69 
+ALL DONE 
