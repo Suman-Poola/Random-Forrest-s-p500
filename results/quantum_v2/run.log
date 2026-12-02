@@ -1,0 +1,308 @@
+36m_1000rows_seed12345: training pool 294,084 rows (4719 earnings and 697 jump rows removed), test 75,605 rows
+36m_1000rows_seed12345  QCNN (COBYLA)
+  epoch 20  loss 0.02308  best 0.02308
+  epoch 40  loss 0.02133  best 0.02126
+  epoch 60  loss 0.01978  best 0.01975
+  epoch 80  loss 0.01957  best 0.01957
+  epoch 100  loss 0.01954  best 0.01954
+  epoch 120  loss 0.01981  best 0.01947
+  epoch 140  loss 0.01954  best 0.01944
+  epoch 160  loss 0.01932  best 0.01932
+  epoch 180  loss 0.01931  best 0.01930
+  epoch 200  loss 0.01945  best 0.01924
+  epoch 220  loss 0.01935  best 0.01922
+  epoch 240  loss 0.01962  best 0.01921
+  epoch 260  loss 0.01929  best 0.01921
+  epoch 280  loss 0.02011  best 0.01920
+  epoch 300  loss 0.01924  best 0.01919
+  epoch 320  loss 0.01921  best 0.01919
+  epoch 340  loss 0.01925  best 0.01919
+  epoch 360  loss 0.01913  best 0.01913
+  epoch 380  loss 0.01912  best 0.01912
+  epoch 400  loss 0.01919  best 0.01912
+  R² vs zero -0.0064  IC +0.0020  cross-sectional acc 0.5026  prediction std 0.214  12.2 min
+36m_1000rows_seed12345  QCNN (Adam)
+  epoch 0  loss 0.03087  best 0.03087
+  epoch 1  loss 0.02048  best 0.02048
+  epoch 2  loss 0.01969  best 0.01969
+  epoch 3  loss 0.01958  best 0.01958
+  epoch 4  loss 0.01946  best 0.01946
+  epoch 5  loss 0.01939  best 0.01939
+  epoch 6  loss 0.01929  best 0.01929
+  epoch 7  loss 0.01926  best 0.01926
+  epoch 8  loss 0.01913  best 0.01913
+  epoch 9  loss 0.01909  best 0.01909
+  epoch 10  loss 0.01903  best 0.01903
+  epoch 11  loss 0.01899  best 0.01899
+  epoch 12  loss 0.01905  best 0.01899
+  epoch 13  loss 0.01892  best 0.01892
+  epoch 14  loss 0.01888  best 0.01888
+  epoch 15  loss 0.01885  best 0.01885
+  epoch 16  loss 0.01883  best 0.01883
+  epoch 17  loss 0.01878  best 0.01878
+  epoch 18  loss 0.01882  best 0.01878
+  R² vs zero -0.0077  IC +0.0006  cross-sectional acc 0.4997  prediction std 0.245  2.9 min
+36m_1000rows_seed12345  Zero forecast
+  R² vs zero +0.0000  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+36m_1000rows_seed12345  Historical mean
+  R² vs zero +0.0017  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+36m_1000rows_seed12345  Linear Regression
+  R² vs zero +0.0010  IC +0.0033  cross-sectional acc 0.5005  prediction std 0.064  0.0 min
+36m_1000rows_seed12345  Decision Tree
+  R² vs zero -0.1118  IC -0.0098  cross-sectional acc 0.5006  prediction std 0.790  0.0 min
+36m_1000rows_seed12345  Classical CNN (Adam)
+  R² vs zero +0.0009  IC +0.0140  cross-sectional acc 0.5057  prediction std 0.104  0.1 min
+36m_1000rows_seed12345  Classical CNN (COBYLA)
+  R² vs zero +0.0025  IC +0.0188  cross-sectional acc 0.5041  prediction std 0.053  0.0 min
+3m_1000rows_seed12345: training pool 25,793 rows (256 earnings and 30 jump rows removed), test 6,526 rows
+3m_1000rows_seed12345  QCNN (COBYLA)
+  epoch 20  loss 0.02540  best 0.02530
+  epoch 40  loss 0.02385  best 0.02357
+  epoch 60  loss 0.02320  best 0.02320
+  epoch 80  loss 0.02374  best 0.02316
+  epoch 100  loss 0.02294  best 0.02286
+  epoch 120  loss 0.02811  best 0.02275
+  epoch 140  loss 0.02258  best 0.02258
+  epoch 160  loss 0.02504  best 0.02248
+  epoch 180  loss 0.02251  best 0.02245
+  epoch 200  loss 0.02322  best 0.02238
+  epoch 220  loss 0.02239  best 0.02234
+  epoch 240  loss 0.02229  best 0.02227
+  epoch 260  loss 0.02226  best 0.02226
+  epoch 280  loss 0.02228  best 0.02220
+  epoch 300  loss 0.02238  best 0.02220
+  epoch 320  loss 0.02228  best 0.02220
+  epoch 340  loss 0.02227  best 0.02220
+  epoch 360  loss 0.02229  best 0.02212
+  epoch 380  loss 0.02368  best 0.02208
+  epoch 400  loss 0.02398  best 0.02203
+  R² vs zero -0.0066  IC +0.0328  cross-sectional acc 0.5130  prediction std 0.384  13.0 min
+3m_1000rows_seed12345  QCNN (Adam)
+  epoch 0  loss 0.03650  best 0.03650
+  epoch 1  loss 0.02409  best 0.02409
+  epoch 2  loss 0.02278  best 0.02278
+  epoch 3  loss 0.02241  best 0.02241
+  epoch 4  loss 0.02214  best 0.02214
+  epoch 5  loss 0.02195  best 0.02195
+  epoch 6  loss 0.02178  best 0.02178
+  epoch 7  loss 0.02161  best 0.02161
+  epoch 8  loss 0.02145  best 0.02145
+  epoch 9  loss 0.02129  best 0.02129
+  epoch 10  loss 0.02124  best 0.02124
+  epoch 11  loss 0.02105  best 0.02105
+  epoch 12  loss 0.02090  best 0.02090
+  epoch 13  loss 0.02075  best 0.02075
+  epoch 14  loss 0.02062  best 0.02062
+  epoch 15  loss 0.02052  best 0.02052
+  R² vs zero -0.0093  IC +0.0126  cross-sectional acc 0.4987  prediction std 0.235  2.4 min
+3m_1000rows_seed12345  Zero forecast
+  R² vs zero +0.0000  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+3m_1000rows_seed12345  Historical mean
+  R² vs zero +0.0008  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+3m_1000rows_seed12345  Linear Regression
+  R² vs zero -0.0076  IC -0.0423  cross-sectional acc 0.4865  prediction std 0.121  0.0 min
+3m_1000rows_seed12345  Decision Tree
+  R² vs zero -0.0572  IC +0.0007  cross-sectional acc 0.5004  prediction std 0.580  0.0 min
+3m_1000rows_seed12345  Classical CNN (Adam)
+  R² vs zero -0.0084  IC +0.0032  cross-sectional acc 0.5015  prediction std 0.184  0.0 min
+3m_1000rows_seed12345  Classical CNN (COBYLA)
+  R² vs zero -0.0016  IC +0.0137  cross-sectional acc 0.5058  prediction std 0.130  0.0 min
+36m_300rows_seed12345: training pool 294,084 rows (4719 earnings and 697 jump rows removed), test 75,605 rows
+36m_300rows_seed12345  QCNN (COBYLA)
+  epoch 20  loss 0.02749  best 0.02718
+  epoch 40  loss 0.02478  best 0.02475
+  epoch 60  loss 0.02436  best 0.02434
+  epoch 80  loss 0.02317  best 0.02317
+  epoch 100  loss 0.02309  best 0.02298
+  epoch 120  loss 0.02283  best 0.02283
+  epoch 140  loss 0.02274  best 0.02267
+  epoch 160  loss 0.02267  best 0.02260
+  epoch 180  loss 0.02251  best 0.02240
+  epoch 200  loss 0.02226  best 0.02220
+  epoch 220  loss 0.02214  best 0.02211
+  epoch 240  loss 0.02200  best 0.02199
+  epoch 260  loss 0.02214  best 0.02195
+  epoch 280  loss 0.02196  best 0.02184
+  epoch 300  loss 0.02180  best 0.02176
+  epoch 320  loss 0.02215  best 0.02151
+  epoch 340  loss 0.02155  best 0.02144
+  epoch 360  loss 0.02147  best 0.02131
+  epoch 380  loss 0.02227  best 0.02128
+  epoch 400  loss 0.02129  best 0.02125
+  R² vs zero -0.0255  IC +0.0214  cross-sectional acc 0.5091  prediction std 0.448  4.1 min
+36m_300rows_seed12345  QCNN (Adam)
+  epoch 0  loss 0.03928  best 0.03928
+  epoch 1  loss 0.02938  best 0.02938
+  epoch 2  loss 0.02567  best 0.02567
+  epoch 3  loss 0.02447  best 0.02447
+  epoch 4  loss 0.02383  best 0.02383
+  epoch 5  loss 0.02342  best 0.02342
+  epoch 6  loss 0.02312  best 0.02312
+  epoch 7  loss 0.02290  best 0.02290
+  epoch 8  loss 0.02275  best 0.02275
+  epoch 9  loss 0.02257  best 0.02257
+  epoch 10  loss 0.02240  best 0.02240
+  epoch 11  loss 0.02224  best 0.02224
+  epoch 12  loss 0.02211  best 0.02211
+  epoch 13  loss 0.02200  best 0.02200
+  epoch 14  loss 0.02184  best 0.02184
+  epoch 15  loss 0.02166  best 0.02166
+  epoch 16  loss 0.02153  best 0.02153
+  epoch 17  loss 0.02138  best 0.02138
+  epoch 18  loss 0.02119  best 0.02119
+  epoch 19  loss 0.02103  best 0.02103
+  epoch 20  loss 0.02088  best 0.02088
+  epoch 21  loss 0.02075  best 0.02075
+  epoch 22  loss 0.02058  best 0.02058
+  epoch 23  loss 0.02037  best 0.02037
+  epoch 24  loss 0.02017  best 0.02017
+  epoch 25  loss 0.01999  best 0.01999
+  epoch 26  loss 0.01983  best 0.01983
+  epoch 27  loss 0.01967  best 0.01967
+  epoch 28  loss 0.01956  best 0.01956
+  epoch 29  loss 0.01945  best 0.01945
+  epoch 30  loss 0.01940  best 0.01940
+  epoch 31  loss 0.01922  best 0.01922
+  epoch 32  loss 0.01910  best 0.01910
+  epoch 33  loss 0.01899  best 0.01899
+  epoch 34  loss 0.01897  best 0.01897
+  epoch 35  loss 0.01887  best 0.01887
+  epoch 36  loss 0.01872  best 0.01872
+  epoch 37  loss 0.01859  best 0.01859
+  epoch 38  loss 0.01854  best 0.01854
+  epoch 39  loss 0.01850  best 0.01850
+  epoch 40  loss 0.01840  best 0.01840
+  epoch 41  loss 0.01834  best 0.01834
+  epoch 42  loss 0.01822  best 0.01822
+  epoch 43  loss 0.01811  best 0.01811
+  epoch 44  loss 0.01805  best 0.01805
+  epoch 45  loss 0.01797  best 0.01797
+  epoch 46  loss 0.01792  best 0.01792
+  epoch 47  loss 0.01788  best 0.01788
+  epoch 48  loss 0.01781  best 0.01781
+  epoch 49  loss 0.01781  best 0.01781
+  epoch 50  loss 0.01778  best 0.01778
+  epoch 51  loss 0.01771  best 0.01771
+  epoch 52  loss 0.01766  best 0.01766
+  epoch 53  loss 0.01767  best 0.01766
+  R² vs zero -0.0950  IC +0.0123  cross-sectional acc 0.5046  prediction std 0.769  2.6 min
+36m_300rows_seed12345  Zero forecast
+  R² vs zero +0.0000  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+36m_300rows_seed12345  Historical mean
+  R² vs zero +0.0008  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+36m_300rows_seed12345  Linear Regression
+  R² vs zero -0.0029  IC -0.0028  cross-sectional acc 0.4994  prediction std 0.165  0.0 min
+36m_300rows_seed12345  Decision Tree
+  R² vs zero -0.7722  IC +0.0170  cross-sectional acc 0.5055  prediction std 2.119  0.0 min
+36m_300rows_seed12345  Classical CNN (Adam)
+  R² vs zero -0.0003  IC +0.0237  cross-sectional acc 0.5100  prediction std 0.146  0.0 min
+36m_300rows_seed12345  Classical CNN (COBYLA)
+  R² vs zero -0.0051  IC +0.0231  cross-sectional acc 0.5071  prediction std 0.205  0.0 min
+3m_300rows_seed12345: training pool 25,793 rows (256 earnings and 30 jump rows removed), test 6,526 rows
+3m_300rows_seed12345  QCNN (COBYLA)
+  epoch 20  loss 0.03667  best 0.03665
+  epoch 40  loss 0.03372  best 0.03372
+  epoch 60  loss 0.03311  best 0.03294
+  epoch 80  loss 0.03324  best 0.03290
+  epoch 100  loss 0.03284  best 0.03279
+  epoch 120  loss 0.03788  best 0.03256
+  epoch 140  loss 0.03282  best 0.03241
+  epoch 160  loss 0.03211  best 0.03211
+  epoch 180  loss 0.03373  best 0.03208
+  epoch 200  loss 0.03213  best 0.03184
+  epoch 220  loss 0.03278  best 0.03180
+  epoch 240  loss 0.03651  best 0.03170
+  epoch 260  loss 0.03778  best 0.03165
+  epoch 280  loss 0.03217  best 0.03158
+  epoch 300  loss 0.03688  best 0.03158
+  epoch 320  loss 0.04198  best 0.03154
+  epoch 340  loss 0.04033  best 0.03154
+  epoch 360  loss 0.03355  best 0.03150
+  epoch 380  loss 0.03605  best 0.03140
+  epoch 400  loss 0.03879  best 0.03140
+  R² vs zero -0.0226  IC +0.0232  cross-sectional acc 0.5058  prediction std 0.468  4.1 min
+3m_300rows_seed12345  QCNN (Adam)
+  epoch 0  loss 0.04484  best 0.04484
+  epoch 1  loss 0.03703  best 0.03703
+  epoch 2  loss 0.03467  best 0.03467
+  epoch 3  loss 0.03417  best 0.03417
+  epoch 4  loss 0.03360  best 0.03360
+  epoch 5  loss 0.03308  best 0.03308
+  epoch 6  loss 0.03274  best 0.03274
+  epoch 7  loss 0.03248  best 0.03248
+  epoch 8  loss 0.03227  best 0.03227
+  epoch 9  loss 0.03207  best 0.03207
+  epoch 10  loss 0.03185  best 0.03185
+  epoch 11  loss 0.03163  best 0.03163
+  epoch 12  loss 0.03143  best 0.03143
+  epoch 13  loss 0.03124  best 0.03124
+  epoch 14  loss 0.03106  best 0.03106
+  epoch 15  loss 0.03087  best 0.03087
+  epoch 16  loss 0.03073  best 0.03073
+  epoch 17  loss 0.03060  best 0.03060
+  R² vs zero +0.0009  IC +0.0310  cross-sectional acc 0.5119  prediction std 0.243  0.8 min
+3m_300rows_seed12345  Zero forecast
+  R² vs zero +0.0000  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+3m_300rows_seed12345  Historical mean
+  R² vs zero +0.0057  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+3m_300rows_seed12345  Linear Regression
+  R² vs zero -0.0035  IC -0.0206  cross-sectional acc 0.4958  prediction std 0.177  0.0 min
+3m_300rows_seed12345  Decision Tree
+  R² vs zero -0.3196  IC -0.0480  cross-sectional acc 0.4833  prediction std 1.359  0.0 min
+3m_300rows_seed12345  Classical CNN (Adam)
+  R² vs zero -0.0151  IC +0.0027  cross-sectional acc 0.5015  prediction std 0.160  0.0 min
+3m_300rows_seed12345  Classical CNN (COBYLA)
+  R² vs zero -0.0042  IC +0.0091  cross-sectional acc 0.5021  prediction std 0.192  0.0 min
+wrote the tables in results/quantum_v2
+36m_1000rows_seed72: training pool 294,084 rows (4719 earnings and 697 jump rows removed), test 75,605 rows
+36m_1000rows_seed72  QCNN (COBYLA)
+  epoch 20  loss 0.01703  best 0.01700
+  epoch 40  loss 0.01698  best 0.01682
+  epoch 60  loss 0.01710  best 0.01677
+  epoch 80  loss 0.01723  best 0.01663
+  epoch 100  loss 0.01685  best 0.01663
+  epoch 120  loss 0.01658  best 0.01658
+  epoch 140  loss 0.01668  best 0.01657
+  epoch 160  loss 0.01658  best 0.01652
+  epoch 180  loss 0.01663  best 0.01649
+  epoch 200  loss 0.01698  best 0.01649
+  epoch 220  loss 0.01654  best 0.01647
+  epoch 240  loss 0.01650  best 0.01644
+  epoch 260  loss 0.01670  best 0.01642
+  epoch 280  loss 0.01642  best 0.01640
+  epoch 300  loss 0.01754  best 0.01640
+  epoch 320  loss 0.01676  best 0.01638
+  epoch 340  loss 0.01642  best 0.01638
+  epoch 360  loss 0.01639  best 0.01635
+  epoch 380  loss 0.01639  best 0.01635
+  epoch 400  loss 0.01634  best 0.01634
+  R² vs zero -0.0103  IC -0.0048  cross-sectional acc 0.4983  prediction std 0.246  12.7 min
+36m_1000rows_seed72  QCNN (Adam)
+  epoch 0  loss 0.01677  best 0.01677
+  epoch 1  loss 0.01565  best 0.01565
+  epoch 2  loss 0.01546  best 0.01546
+  epoch 3  loss 0.01537  best 0.01537
+  epoch 4  loss 0.01536  best 0.01536
+  epoch 5  loss 0.01546  best 0.01536
+  epoch 6  loss 0.01521  best 0.01521
+  epoch 7  loss 0.01518  best 0.01518
+  epoch 8  loss 0.01508  best 0.01508
+  epoch 9  loss 0.01497  best 0.01497
+  epoch 10  loss 0.01489  best 0.01489
+  epoch 11  loss 0.01484  best 0.01484
+  epoch 12  loss 0.01474  best 0.01474
+  R² vs zero -0.0032  IC +0.0010  cross-sectional acc 0.5002  prediction std 0.181  1.9 min
+36m_1000rows_seed72  Zero forecast
+  R² vs zero +0.0000  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+36m_1000rows_seed72  Historical mean
+  R² vs zero +0.0007  IC +nan  cross-sectional acc nan  prediction std 0.000  0.0 min
+36m_1000rows_seed72  Linear Regression
+  R² vs zero +0.0001  IC -0.0034  cross-sectional acc 0.4995  prediction std 0.053  0.0 min
+36m_1000rows_seed72  Decision Tree
+  R² vs zero -0.1181  IC -0.0063  cross-sectional acc 0.5011  prediction std 0.861  0.0 min
+36m_1000rows_seed72  Classical CNN (Adam)
+  R² vs zero +0.0000  IC +0.0098  cross-sectional acc 0.5045  prediction std 0.128  0.0 min
+36m_1000rows_seed72  Classical CNN (COBYLA)
+  R² vs zero -0.0027  IC +0.0097  cross-sectional acc 0.5029  prediction std 0.160  0.0 min
+wrote the tables in results/quantum_v2
+=== exit code 0 at Wed Dec  2 02:25:05 CST 2026

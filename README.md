@@ -64,18 +64,44 @@ This writes `results/without_earnings/` and `data/predictions_without_earnings/`
 
 ### Quantum vs classical comparison
 
-`Quantum_Comparison.py` trains the QCNN (`Quantum_Models.py`, the circuit from `Quantum_CNN_local.ipynb`) and classical models on exactly the same training rows, features and chronological 80/20 split, and writes `results/quantum/`:
+`Quantum_Comparison.py` trains the QCNN (`Quantum_Models.py`, the circuit from `Quantum_CNN_local.ipynb`) and classical models on exactly the same training rows, features and chronological 80/20 split, and writes `results/quantum_v2/` (the first run, before the changes listed under "Second run", is in `results/quantum/`):
 
 - Data rules for every model: earnings-reaction rows are removed from training, and so are jumps, training rows whose next-day return is more than 5× the stock's 20-day volatility (`drop_jumps` in `Validation.py`, `--jump-k` to change it). Test rows are never removed by size; each model is scored twice, without earnings days (`*_without_earnings.csv`) and on all days (`*_all_days.csv`).
-- Models: zero forecast, historical mean, linear regression, decision tree, a 129-weight classical CNN shaped like the QCNN trained with the same COBYLA budget and with Adam, and the 135-weight QCNN.
-- `paper_table_*.csv` has the same columns as the other paper tables plus the data period, training rows, removed rows, a capped R² (test returns capped at the training rows' 0.5th-99.5th percentiles) and the spread of the predictions; `comparison_*.csv` is a short version.
-- `curves/` has every loss evaluation and the test loss of the best weights at 20 checkpoints; `plots/` has the loss curves and predicted-vs-actual plots. Run times exclude the laptop sleeping, and the script keeps Windows awake while it runs.
-- Finished runs are skipped, so the script can be restarted. `--tables` only rebuilds the tables and `--replot` only redraws the loss plots.
-- The test loss in the loss plots is measured on 5,000 test rows without earnings days, so its last point differs slightly from the R² in the tables, which uses every test row.
+- Models: zero forecast, historical mean, linear regression, decision tree, a 129-weight classical CNN shaped like the QCNN, and the 135-weight QCNN, both CNNs trained once with COBYLA (400 loss evaluations) and once with Adam.
+- `paper_table_*.csv` has the same columns as the other paper tables plus the data period, training rows, removed rows, a capped R² (test returns capped at the training rows' 0.5th-99.5th percentiles), the spread of the predictions, and the epochs run and kept; `comparison_*.csv` is a short version.
+- `curves/` has the training loss of every epoch, and the test loss and accuracy at 16 evenly spaced epochs; `plots/` has the plots below. Run times exclude the laptop sleeping, and the script keeps Windows awake while it runs.
+- Finished runs are skipped, so the script can be restarted. `--tables` only rebuilds the tables and `--replot` redraws every plot from the saved results.
+- The curves are measured on 20 test days without earnings days, drawn with the seed, so their last point differs from the tables, which use every test row.
 
 ```
 python Quantum_Comparison.py                      # last 36 and 3 months x 1,000 and 300 training rows
-python Quantum_Comparison.py --seeds 7 --months 36 --rows 1000
+python Quantum_Comparison.py --seeds 72 --months 36 --rows 1000
+python Quantum_Models.py                          # checks the PyTorch simulation against Aer
+```
+
+#### Second run
+
+- **Input encoding.** The Z feature map turns a feature x into a phase of 2x, so with features min-max scaled to [0, π] the smallest and largest value of a feature gave the same quantum state. Min-max scaling also put 90% of the 1,000 training rows into 11–40% of the angle range for most features. Each feature is now replaced by its percentile among the training rows, scaled to [0, π/2]. Both CNNs get the same inputs; `--encoding minmax` brings back the old scaling.
+- **QCNN (Adam).** A second QCNN trained with Adam (learning rate 0.01, batch 64, up to 100 epochs, early stopping on the same random 10% of training rows as the classical CNN, patience 10) from the same starting weights as the COBYLA QCNN, which is now called `QCNN (COBYLA)`.
+- **Simulator.** `Quantum_Models.py` simulates the circuit exactly in PyTorch, with the same weights in the same order as the Qiskit EstimatorQNN. It is about twice as fast as Aer and gives exact gradients for Adam. `python Quantum_Models.py` checks that its ⟨Z⟩ matches Aer (within 3e-7) and that its gradients match finite differences on Aer. `--simulator aer` trains the COBYLA QCNN on Aer instead.
+- **Epochs.** An epoch is one pass over the training rows: one COBYLA loss evaluation, or one pass of Adam's minibatches.
+- The first angle of every pooling block, an Rz on the qubit that the block then drops, has no effect on the output, so 15 of the QCNN's 135 weights do nothing (their gradient is exactly 0).
+
+Plots in `results/quantum_v2/plots/`:
+
+- `*_accuracy.png`: directional and cross-sectional accuracy by epoch on the training rows and the 20 test days, with the whole test set's value for the weights kept.
+- `*_accuracy_by_epoch.png`: the QCNN against the classical CNN, test accuracy by epoch, for each optimizer.
+- `*_cumulative_gain.png`: the running total over test days of the zero forecast's MSE minus each model's; a rising line beats predicting 0%.
+- `*_predictions.png`: predicted vs actual, both distributions, and the mean actual return in each prediction decile, with 95% intervals clustered by day.
+- `*_loss.png`: training and test loss by epoch.
+- `summary.png`: R² against the zero forecast and cross-sectional accuracy with 95% intervals over test days, for every model and setup.
+
+`Return_Plots.py` checks whether the training and test returns look alike: it plots the next-day return of every training row (blue) and test row (orange) over time, with both distributions, in `results/quantum/plots/returns_*.png`. By default it uses the rows the models learn from and the test rows without earnings days; `--rows 1000` shows only the 1,000 training rows the models actually used, and `--all-rows` keeps every row.
+
+```
+python Return_Plots.py
+python Return_Plots.py --rows 1000
+python Return_Plots.py --all-rows
 ```
 
 This model was developed by Suman 
